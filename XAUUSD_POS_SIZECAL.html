@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forex Position Size Calculator</title>
+<style>
+  /* Basic page styling */
+  body {
+    font-family: Arial, sans-serif;
+    background: #1e1e2f;
+    color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .calculator {
+    background: #2a2a3d;
+    padding: 25px 30px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    background: #4caf50;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #43a047;
+  }
+
+  .result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #1e1e2f;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .result span {
+    font-weight: bold;
+    color: #4caf50;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <h2>Position Size Calculator</h2>
+
+  <!-- Account Balance Input -->
+  <label for="balance">Account Balance ($)</label>
+  <input type="number" id="balance" placeholder="e.g. 1000">
+
+  <!-- Risk Percentage Input -->
+  <label for="riskPercent">Risk Per Trade (%)</label>
+  <input type="number" id="riskPercent" placeholder="e.g. 1">
+
+  <!-- Stop Loss in Pips -->
+  <label for="stopLoss">Stop Loss (in pips)</label>
+  <input type="number" id="stopLoss" placeholder="e.g. 20">
+
+  <!-- Pip Value (per standard lot) -->
+  <label for="pipValue">Pip Value per Standard Lot ($)</label>
+  <input type="number" id="pipValue" value="10" placeholder="Default: 10 (majors)">
+
+  <button onclick="calculatePositionSize()">Calculate</button>
+
+  <!-- Result Display -->
+  <div class="result" id="resultBox" style="display:none;">
+    Risk Amount: $<span id="riskAmount">0</span><br>
+    Position Size: <span id="lotSize">0</span> lots
+  </div>
+</div>
+
+<script>
+  // Main function triggered by the Calculate button
+  function calculatePositionSize() {
+    // Step 1: Get values from input fields and convert to numbers
+    const balance = parseFloat(document.getElementById("balance").value);
+    const riskPercent = parseFloat(document.getElementById("riskPercent").value);
+    const stopLossPips = parseFloat(document.getElementById("stopLoss").value);
+    const pipValuePerLot = parseFloat(document.getElementById("pipValue").value);
+
+    // Step 2: Basic validation - make sure nothing is empty or invalid
+    if (!balance || !riskPercent || !stopLossPips || !pipValuePerLot) {
+      alert("Please fill in all fields with valid numbers.");
+      return;
+    }
+
+    // Step 3: Calculate the dollar amount you're willing to risk
+    // Formula: Risk Amount = Balance * (Risk % / 100)
+    const riskAmount = balance * (riskPercent / 100);
+
+    // Step 4: Calculate position size in lots
+    // Formula: Lot Size = Risk Amount / (Stop Loss in Pips * Pip Value per Lot)
+    const lotSize = riskAmount / (stopLossPips * pipValuePerLot);
+
+    // Step 5: Display results, rounded to readable decimal places
+    document.getElementById("riskAmount").innerText = riskAmount.toFixed(2);
+    document.getElementById("lotSize").innerText = lotSize.toFixed(2);
+    document.getElementById("resultBox").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
